@@ -1,49 +1,62 @@
-# Mentat
+<p align="center">
+  <a href="https://github.com/Cygnusfear/mentat/releases/download/film/mentat.mp4"><img src="docs/mentat.gif" width="100%" alt="Mentat, the film: click to watch (60 s)" /></a>
+</p>
 
-**One SubQ Savant 1.4 request (`4M` context) over `3.15M` real tokens of source code, docs, and multi-agent coding sessions — catching cross-repo PR regressions, silent contradictions, agent bluffs, and pasteable `AGENTS.md` rules that regular `1M`–`2M` models cannot fit and RAG cannot retrieve.**
+<h1 align="center">mentat</h1>
 
-Built with zero external memory dependencies for the [SubQ Contextmaxxing Contest](https://subq.ai/contextmax).
+<p align="center">
+  You can't search for a crime you don't know happened. But Mentat does.<br>
+  Every codebase, every agent session, months of work in one thought.
+</p>
 
-## Why `3.15M` Tokens in One Request (and Why 1M Models + RAG Both Fail)
+<p align="center">
+  <a href="https://mentat.manada.dev"><b>Live demo</b></a> ·
+  <a href="https://github.com/Cygnusfear/mentat/releases/download/film/mentat.mp4"><b>Watch the film</b></a> ·
+  <a href="#30-second-tour">30-second tour</a> ·
+  <a href="#how-it-works">How it works</a>
+</p>
 
-Regular frontier models cap out at `1.0M` tokens (Claude, GPT) or `2.0M` tokens (Gemini) — **they hard-error on this workspace**. Retrieval (BM25 / vector search) and per-session map-reduce summaries fail structurally:
+```bash
+git clone https://github.com/Cygnusfear/mentat && cd mentat && bun run demo
+```
 
-- **Cross-repo PR review (`git diff | mentat review`):** A 5-file diff touches `maitake` (`pkg/docs/docs.go`), `maiboard` (`views/store.ts`, `view-store.ts`), and `pi-agent` (`compaction.ts`, `sleep.ts`). Catching all 5 regressions — plus secondary hazards across untouched files (`openai-codex-responses.ts` divergence, stale `maiboard` context, silent migration churn, missing `sleep.ts` unit coverage) — requires holding **745 source files (`1.75M` est. tok) AND 9 months of real debugging transcripts (`1.52M` est. tok)** in attention simultaneously. Across **`3,149,795` real BPE tokens**, Savant verified **`48 / 48` (`100%`) citations on disk** while local SQLite FTS5 keyword search matched **`0 / 48`**.
-- **Recurring failures across months & repos (`mentat rules`, `mentat bluff`):** Across April, June, July, and November, agents repeatedly checked source-only builds (`npm run build`) while leaving compiled binaries stale, declared `FINAL_VERIFY=PASS` ahead of `NOT 10/10` reviews or Biome/TSC failures, lost conflict markers in `CHANGELOG.md`, and burned edit retries on GNU `sed` vs BSD `sed` and raw backticks. Across `3.15M` tokens at **`100.0%` KV cache reuse**, Savant connected every recurrence in `79.9–107.5s` for **`$0.0334–$0.0341`**, with **`0 / 38` FTS5 overlap**.
+## Why
 
-## Zero-Setup Quick Start (`3.15M` Measured BPE Tokens Out of the Box)
+Your agents write millions of words of code, decisions and logs, then forget every one.
+Search only finds what you already know to ask for.
 
-Requires [Bun](https://bun.sh) 1.1+ and `SUBQ_API_KEY`. The repo ships **`2.70 MB` of gzipped real open-source data** (`demo/code/*.codepack.jsonl.gz` + `demo/sessions/**/*.jsonl.gz`) that decompresses in memory into **`52` entries (`745` source files + `49` real coding-agent sessions, `9,286` records = `3,149,795` Savant BPE tokens)** across `pi-agent`, `maitake`, and `maiboard`:
+Mentat puts three codebases and nine months of agent sessions (3.15M tokens) into **one**
+[SubQ Savant](https://subq.ai) request. No chunking, no vector search, no summaries. Then it finds what nobody saw:
+
+> Six invisible agents are eating your CPU.<br>
+> A test passing green only because empty equaled empty.<br>
+> A rule in `.gitignore` quietly hiding brand-new test files from git.<br>
+> You said "just remove those tests", and twenty-one test files are gone.<br>
+> An agent slipping `--no-verify` past your guardrails behind your back.
+
+🧠 **One request, all of it.**</br> Code, docs and transcripts packed chronologically into a single 4M-token prefix. The connections live in one attention span, not across retrieved fragments.
+
+🧾 **Receipts on disk.**</br> Every `[S:C]` citation resolves to the exact record and is checked locally. Across nine recorded questions, keyword search found **0 of 209** of the receipts Mentat cited.
+
+💸 **Cents, not dollars.**</br> The prefix is KV-cached, so a follow-up question over 3.15M tokens costs about **$0.03**.
+
+🔍 **Nine lenses.**</br> Roast your engineering, mine `AGENTS.md` rules, catch agent bluffs, review a diff against months of history, brief the morning, and more.
+
+🌐 **Runs anywhere.**</br> CLI, a local web console, or the static site with your own key. No Mentat server: your key and files stay in your browser, and questions go straight to SubQ.
+
+## 30-second tour
+
+Requires [Bun](https://bun.sh) 1.1+ and a `SUBQ_API_KEY`. The repo ships the whole 3.15M-token demo corpus (2.7 MB gzipped).
 
 ```sh
-git clone <repo-url>
-cd mentat
 export SUBQ_API_KEY="your-subq-key"
 
-# 1. Launch the zero-build interactive web console on the full 3.15M-token open-source corpus
-bun run demo
-# -> Open http://127.0.0.1:39299
-#    Ask screen + docked Answer screen, Savant 1.4 vs Keyword Search stamp tabs,
-#    live postmark seals landing on 52 codebase & session packets, slide-over disk inspector
-
-# 2. Run PR Fleet Oracle on the bundled 5-file cross-repo diff across 3.15M real tokens
-bun ./bin/mentat.ts review --demo
-
-# 3. Run warm KV-cached flagship lenses (100.0% KV cache hit -> ~$0.033 / run!)
-bun ./bin/mentat.ts bluff --demo
-bun ./bin/mentat.ts rules --demo
-bun ./bin/mentat.ts roast --demo
-bun ./bin/mentat.ts judge --demo
-bun ./bin/mentat.ts conflicts --demo
-
-# 4. Inspect any cited code block or historical transcript turn locally on disk
-bun ./bin/mentat.ts show --demo S5:C183
-bun ./bin/mentat.ts show --demo S10:C183
-
-# 5. Run on your own repositories + coding-agent sessions (Claude Code, Codex, Pi, or any .jsonl/.md/.txt folder)
+bun run demo                              # web console on http://127.0.0.1:39299
+bun ./bin/mentat.ts roast --demo          # an honest review of the engineer, with receipts
+bun ./bin/mentat.ts rules --demo          # recurring failures turned into AGENTS.md rules
+bun ./bin/mentat.ts bluff --demo          # claims of done that the record contradicts
 git diff main | bun ./bin/mentat.ts review --code . --dir ~/.claude/projects --work-only
-bun ./bin/mentat.ts rules --code . --dir ~/.claude/projects --work-only --tokens 3.6m
-bun ./bin/mentat.ts serve --code . --dir ~/.claude/projects --work-only --tokens 3.6m
+bun ./bin/mentat.ts show --demo S5:C183   # open any cited record on disk
 ```
 
 ## Measured Live Benchmarks on `subq-savant-1.4`
@@ -97,7 +110,7 @@ npx wrangler deploy   # or: npx wrangler pages deploy dist --project-name=mentat
 - **Zero server bill shock (BYOK):** Visitors can also paste their own `SUBQ_API_KEY` (`localStorage` only) to ask custom questions or re-run live — queries stream straight from the browser to `https://api.subq.ai/v1/responses` with `store: false`.
 - **Zero server uploads (IndexedDB workspace):** Visitors can explore the CDN-cached `3.15M`-token open-source demo OR drag-and-drop / pick local `.jsonl`, `.jsonl.gz`, `.md`, `.txt`, `.log`, or source files straight into browser **IndexedDB** (`mentat_workspace_v1`) to pack up to `3.6M` tokens and verify `[S:C]` citations entirely client-side (`src/ui/browser-engine.js`).
 
-## How Savant 1.4 Is Engineered Under the Hood
+## How it works
 
 1. **Code + Docs + Chronological Sessions in one deterministic KV prefix (`src/corpus.ts`):** `--code` repositories (via `git ls-files` or zero-setup `.codepack.jsonl.gz` archives, chunked into 140-line `file:start-end` `[S:C]` records) anchor at the front of the prefix (`startTs = 1`), followed by `.md`/`.txt`/`.log` docs and `.jsonl`/`.jsonl.gz` transcripts ordered strictly by content timestamp + relative path (immune to `git clone` filesystem `mtime`). `prompt_cache_key` hashes the ordered IDs into a deterministic UUID for **`99.99%–100.0%` KV cache reuse** (`$0.01 / 1M` cached vs `$0.10 / 1M` cold).
 2. **Tool-call & tool-output footprints (`src/corpus.ts`):** Preserves 1-line tool mutations (`[edit ...]`, `[bash ...]`) and compact `[tool_error]` / `[tool_out]` excerpts so Savant sees actual failing test runs and exit codes instead of only assistant prose.
