@@ -1,0 +1,89 @@
+.gitignore
+  s_692eb01c40f864::t_ce2c99a1f3813b 1-7
+DESIGN.md
+  s_692eb01c40f864::t_8c172dc4d82880 1-74
+LICENSE
+  s_692eb01c40f864::t_3c3c3bf3341e2c 1-21
+PRODUCT.md
+  s_692eb01c40f864::t_36a43cbe3b36ca 1-61
+README.md
+  s_692eb01c40f864::t_e389a9e1549656 1-118
+bin/mentat.ts
+  s_692eb01c40f864::t_71da04cc597be9 1-631
+demo/replays/bluff.json
+  s_692eb01c40f864::t_29c57245ee455c 1-315
+demo/replays/brief.json
+  s_692eb01c40f864::t_ca196432358efd 1-255
+demo/replays/conflicts.json
+  s_692eb01c40f864::t_898921fab6830b 1-262
+demo/replays/invariants.json
+  s_692eb01c40f864::t_41fb19053db7bb 1-180
+demo/replays/judge.json
+  s_692eb01c40f864::t_3b5a52ef3cf479 1-279
+demo/replays/mirror.json
+  s_692eb01c40f864::t_0ce14759bbb6ae 1-236
+demo/replays/review.json
+  s_692eb01c40f864::t_89c554ad29d517 1-300
+demo/replays/roast.json
+  s_692eb01c40f864::t_e3137d33b0ca2a 1-569
+demo/replays/rules.json
+  s_692eb01c40f864::t_59f16725dcd1f3 1-296
+demo/sample-pr.diff
+  s_692eb01c40f864::t_e37f6a0f46465c 1-118
+package.json
+  s_692eb01c40f864::t_5160a2e848d4ed 1-16
+scripts/build-static.ts
+  s_692eb01c40f864::t_c4ab13b44dcf71 1-152
+scripts/capture-replays.ts
+  s_692eb01c40f864::t_f405d42d656431 1-130
+scripts/tab-stamp-plate.py
+  s_692eb01c40f864::t_70a2a9cbd9d018 1-32
+src/assets/fonts/OFL-Akshar.txt
+  s_692eb01c40f864::t_676ff10ab080f2 1-93
+src/assets/fonts/OFL-Fragment-Mono.txt
+  s_692eb01c40f864::t_e3bc5680b58d83 1-93
+src/assets/fonts/OFL-Hind.txt
+  s_692eb01c40f864::t_78728108b960b8 1-93
+src/corpus.ts
+  s_692eb01c40f864::t_e4595ef94050e6 1-925
+src/fts.ts
+  s_692eb01c40f864::t_65e80707fccedb 1-63
+src/fuzzy.ts
+  s_692eb01c40f864::t_69ddbc87cc91af 1-106
+src/lenses.ts
+  s_692eb01c40f864::t_e9fd3ebcb21f0c 1-96
+src/savant.ts
+  s_692eb01c40f864::t_fb2bde102a8321 1-343
+src/server.ts
+  s_692eb01c40f864::t_fa8c73b7b288ac 1-218
+src/ui.ts
+  s_692eb01c40f864::t_b3da1d2f741b1e 1-205
+src/ui/browser-engine.js
+  s_692eb01c40f864::t_eb1e2fb90e30d1 1-755
+src/ui/console.css
+  s_692eb01c40f864::t_3466ac761f3209 1-374
+src/ui/console.js
+  s_692eb01c40f864::t_ea6093f3ad6551 1-1140
+test/mentat.test.ts
+  s_692eb01c40f864::t_c28a3284721f4a 1-340
+tsconfig.json
+  s_692eb01c40f864::t_ac72f653e9aeaa 1-12
+wrangler.jsonc
+  s_692eb01c40f864::t_54ee187dd2d3de 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e647136a7d387a94f30e8363c2c9461c067e636a",
+  "prompts": {},
+  "sessions": {
+    "s_692eb01c40f864": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a28a33-68a5-7188-b718-84769c6bab19",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alexander Mangel <cygnusfear@gmail.com>"
+    }
+  }
+}
