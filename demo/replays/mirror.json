@@ -1,0 +1,236 @@
+{
+  "lens": "mirror",
+  "recordedAt": "2026-12-18",
+  "fts": {
+    "queryTerms": [
+      "analyze",
+      "engineering",
+      "collaboration",
+      "patterns",
+      "loaded",
+      "concisely",
+      "under",
+      "500",
+      "words",
+      "total",
+      "top",
+      "technical"
+    ],
+    "searchMs": 1.38,
+    "hits": [
+      {
+        "id": "S14:C3",
+        "repo": "maiboard",
+        "title": "Contributor SURFACE",
+        "ts": 1778188380994,
+        "text": "[tool_out] WRITING: /workspace/agent-skills/playbook/writing/writing-clearly-and-concisely\nCOMMS: /workspace/agent-skills/playbook/communication/how-to-communicate\n\n=== WRITING ===\n---\nname: writing-clearly-and-concisely\ndescription: Use when writing any prose"
+      },
+      {
+        "id": "S3:C68",
+        "repo": "pi-agent",
+        "title": "I think the openrouter catalog is in an...",
+        "ts": 1794293717229,
+        "text": "[tool_out] Script completed\nWall time 0.1 seconds\nOutput:\n\nWarning: truncated output (original token count: 11743)\nTotal output lines: 360\n\n==> text 1/6 <==\n== result 1 ==\n## Prompt manual\n\nRead one relevant bounded topic with `prompt_manual({ topic: \"<topic>\""
+      },
+      {
+        "id": "S20:C491",
+        "repo": "pi-agent",
+        "title": "Update pi to upstream 0.69",
+        "ts": 1777035268877,
+        "text": "[tool_out] {\"words\": 260000, \"stopReason\": \"stop\", \"errorMessage\": null, \"usage\": {\"input\": 260063, \"output\": 22, \"cacheRead\": 0, \"cacheWrite\": 0, \"totalTokens\": 260085, \"cost\": {\"input\": 1.300315, \"output\": 0.00066, \"cacheRead\": 0, \"cacheWrite\": 0, \"total\": 1"
+      },
+      {
+        "id": "S52:C1342",
+        "repo": "pi-agent",
+        "title": "code:pi-agent",
+        "ts": 1772193170000,
+        "text": "File: scripts/session-transcripts.ts:281-406\nSTATUS: NEW | EXISTING\nTYPE: agents-md | skill | prompt-template\nFREQUENCY: <number of times observed>\nEVIDENCE:\n- \"<exact quote 1>\"\n- \"<exact quote 2>\"\n- \"<exact quote 3>\"\nDRAFT:\n<proposed content for AGENTS.md ent"
+      }
+    ]
+  },
+  "answer": "**1. Technical instincts that paid off**\n\n- **Verifying by content, not metadata.** When told features had \"always lived in branches,\" I diffed actual source instead of trusting branch names: `refresh()` in `main` had no `authStorage.reload()` [S10:C135]. The same instinct caught that a `pushPending` field was declared but never set [S5:C33], and that the OpenRouter catalog was 141 models stale versus the live API (465 vs 332 local) [S3:C8-C9].\n- **Reproducing before fixing.** The docs-wipe bug only became real when a failing test printed the file reduced to just its header [S5:C183]. The crash-loss bug was proven on a real repo before any policy change [S2:C40].\n- **Checking whether a failure is mine.** Identical failures on clean upstream v0.79.4 (22 failed | 10 passed) settled that `extensions-runner.test.ts` was not a rebase regression [S8:C142-C150]; the Triage view showing default filters reproduced on the Maintainer's own board on :4001 [S4:C124].\n- **Retracting my own alarm.** The \"lost\" `xhigh: \"max\"` fork logic turned out to be upstream's rename to `max: \"max\"` [S7:C128-C130].\n\n**2. Recurring bottlenecks and blind spots**\n\n- **Verifying from source, not the artifact the user runs.** I proved the rebase with `pi-test.sh` (tsx from source) while `~/.bun/bin/pi` still pointed at a stale compiled binary [S8:C216-C224]; the same class of miss happened when a build only emitted `dist/cli.js` and not the compiled `dist/pi` [S6:C36-C48].\n- **Long commands exceeding the tool's own limits.** Full test suites and `tsc` repeatedly hit the 120s timeout and had to be promoted to background jobs [S8:C84-C101].\n- **Escaping in generated code.** Pasting `\\n` inside Go string literals through JS template strings produced five separate \"string literal not terminated\" failures [S5:C177-C181, S5:C249-C258].\n- **Treating \"what is committed on main\" as the whole fork delta**, which dropped a standalone feature branch [S10:C140].\n- **Trusting my own searches before calibrating them** — a pathspec bug made `getAgentDir` appear absent [S10:C154-C156].\n- **Environment friction:** nested `biome.json` in `.worktrees/` aborted `npm run check` repeatedly [S8:C313-C325].\n\n**3. Highest-leverage change for next week**\n\nMake the **final gate the user-facing command against the rebuilt artifact**, and treat any test failure as \"mine\" only after a **baseline diff on clean upstream**. Both have already paid: rebuilding `dist/pi` was what made `pi` actually show gpt-5.6 [S7:C174-C183], and baseline-compare is what turned a scary 22-failure wall into an upstream fact [S8:C142]. Everything else this week was recoverable; these two were the only points where I could have reported success while the product was still broken.",
+  "done": {
+    "status": "completed",
+    "sessions": 52,
+    "inputTokens": 3148398,
+    "cachedTokens": 3148288,
+    "outputTokens": 1207,
+    "reasoningTokens": 499,
+    "firstTextMs": 20701,
+    "totalMs": 32614,
+    "costUsd": 0.0321,
+    "citations": [
+      {
+        "id": "S10:C135",
+        "resolvedId": "S10:C135",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780030531648,
+        "text": "[tool_out] === current main HEAD ===\nmain\n6ae30256 feat(extensions): title formatter hook so extensions can own the terminal title\n\n=== A. Does CURRENT main's model-registry.ts refresh() call authStorage.reload()? ===\n431:\trefresh(): void {\n432- this.providerRequestConfigs.clear();\n433- this.modelRequestHeaders.clear();\n434- this.loadError = undefined;\n435-\n436- // Ensure dynamic API/OAuth registrations are rebuilt from current provider state.\n437- resetApiProviders();\n438- resetOAuthProviders();\n439-\n440- this.loa"
+      },
+      {
+        "id": "S5:C33",
+        "resolvedId": "S5:C33",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maitake",
+        "title": "MAI_BUG",
+        "ts": 1785350682390,
+        "text": "Key finding: the struct **already declares** `pushPending bool` (line 47) but I need to check if it's ever set, and `lastPushRef` doesn't exist. Also there's a `mockExpandEngine` test mock implementing `Engine` — adding to the interface means updating it. Let me verify both."
+      },
+      {
+        "id": "S3:C8",
+        "resolvedId": "S3:C8",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "I think the openrouter catalog is in an...",
+        "ts": 1794291659659,
+        "text": "[tool_out] Script completed\nWall time 0.3 seconds\nOutput:\n\n{\n \"apiDate\": \"Tue, 10 Nov 2026 06:20:58 GMT\",\n \"endpointModels\": 465,\n \"toolCapable\": 401,\n \"local\": 332,\n \"missing\": 141,\n \"noLongerToolCapable\": 4,\n \"absentFromApi\": 68,\n \"missingNewest\": [\n {\n \"id\": \"nex-agi/nex-n2.6\",\n \"created\": 1794282379,\n \"name\": \"Nex AGI: Nex-N2.6\"\n },\n {\n \"id\": \"thinkingmachines/inkling-2-small:free\",\n \"created\": 1794261847,\n \"name\": \"Thinking Machines: Inkling 2 Small (free)\"\n },\n {\n \"id\": \"anthropic/claude-fable-5.2\",\n \"created"
+      },
+      {
+        "id": "S5:C183",
+        "resolvedId": "S5:C183",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maitake",
+        "title": "MAI_BUG",
+        "ts": 1785355090055,
+        "text": "[tool_out] exitCode: 1\n=== RUN TestSyncDocs_ReassignID_PreservesBody\n docs_wipe_repro_test.go:68: BODY WIPED — user content lost on mai-id reassign:\n ---\n mai-id: 001-zyizj06a\n ---\n \n--- FAIL: TestSyncDocs_ReassignID_PreservesBody (0.59s)\n=== RUN TestSyncDocs_NewFile_WithHorizontalRule_PreservesBody\n--- PASS: TestSyncDocs_NewFile_WithHorizontalRule_PreservesBody (0.51s)\nFAIL\nFAIL\tgithub.com/oss-org/maitake/pkg/docs\t1.107s\nFAIL\n\n---"
+      },
+      {
+        "id": "S2:C40",
+        "resolvedId": "S2:C40",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Investigate agent work persistence",
+        "ts": 1795017945807,
+        "text": "[tool_out] bun test v1.3.9 (cf6cdbbb)\n\n../../../../../../private/tmp/teams-crash-loss.test.ts:\nwarning: re-init: ignored --initial-branch=main\n│ No config files with names [\"lefthook\" \".lefthook\" \".config/lefthook\"] have been found in \"/private/var/folders/bm/63wk2mx14nv6ksn8qrl04gvh0000gn/T/crash-loss-DTVfMr\"\n│ No config files with names [\"lefthook\" \".lefthook\" \".config/lefthook\"] have been found in \"/private/var/folders/bm/63wk2mx14nv6ksn8qrl04gvh0000gn/T/crash-loss-DTVfMr/.worktrees/teams/1-impl\"\nfatal: Needed a"
+      },
+      {
+        "id": "S8:C142",
+        "resolvedId": "S8:C142",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781558845743,
+        "text": "Our `runner.ts` changes are minimal/additive. The decisive test: does `extensions-runner.test.ts` fail on **clean v0.79.4** too, or only after our fork? Let me run it on a clean v0.79.4 worktree."
+      },
+      {
+        "id": "S4:C124",
+        "resolvedId": "S4:C124",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maiboard",
+        "title": "Add tag grouping and update default filters",
+        "ts": 1786148796573,
+        "text": "**Confirmed pre-existing**: :4001 (Maintainer's board, main code) shows the identical \"265 of 3791\" for the Triage view — the saved-view filters not loading on fresh URL nav is a main-branch behavior, NOT my regression (my diff is purely additive). My URL-driven test reproduces the exact Triage filter via `f=`, so it *is* \"the Triage view grouped by tag.\" Let me confirm the authoritative screenshot:"
+      },
+      {
+        "id": "S7:C128",
+        "resolvedId": "S7:C128",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783718317697,
+        "text": "[tool_out] === commits in v0.80.3..backup that touched the SCRIPT ===\n2c4328708 fix: post-rebase cleanup and GPT-5.4 context metadata\n\n=== is merge-base tree generate-models.ts identical to v0.80.3 tag? ===\n(identical if empty above)\n\n=== does v0.80.3 tag script already have xhigh:\"max\"? ===\n6\n=== does backup base (a23abe4a6) script have xhigh:\"max\"? ===\n6\n\n---"
+      },
+      {
+        "id": "S8:C216",
+        "resolvedId": "S8:C216",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781560821479,
+        "text": "yeah this isn't done, I literally just ran `pi` and I ran another build and ./dist/ apparently still gives me\n\npi-agent on  main [$!?⇕] via  v24.11.1 on ☁️ <email> took 5s\n❯ pi\n[core-edit-ui] Loaded, registering edit renderer override\n\n cc-patch: loaded (anthropic-only)\n\n Warning: Anthropic subscription auth is active. Third-party harness usage draws from extra usage\n and is billed per token, not your Claude plan limits. Manage extra usage at\n https://claude.ai/settings/usage.\n\n +170 nested skills discovered\n\n───"
+      },
+      {
+        "id": "S6:C36",
+        "resolvedId": "S6:C36",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "can you see if kimi for coding model is the...",
+        "ts": 1784350912370,
+        "text": "the k3 is not present I can't select it"
+      },
+      {
+        "id": "S8:C84",
+        "resolvedId": "S8:C84",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781557975582,
+        "text": "[tool_out] === packages/ai/package.json scripts ===\n{\n \"clean\": \"shx rm -rf dist\",\n \"generate-models\": \"node scripts/generate-models.ts\",\n \"generate-image-models\": \"node scripts/generate-image-models.ts\",\n \"build\": \"npm run generate-models && npm run generate-image-models && tsgo -p tsconfig.build.json\",\n \"test\": \"vitest --run\",\n \"prepublishOnly\": \"npm run clean && npm run build\"\n}\n=== generate-models.ts head ===\n#!/usr/bin/env node\n\nimport { writeFileSync } from \"fs\";\nimport { join, dirname } from \"path\";\nimport {"
+      },
+      {
+        "id": "S5:C177",
+        "resolvedId": "S5:C177",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maitake",
+        "title": "MAI_BUG",
+        "ts": 1785355040446,
+        "text": "[tool_out] wrote repro test\nexitCode: 1\n# github.com/oss-org/maitake/pkg/docs\npkg/docs/docs_wipe_repro_test.go:42:14: string literal not terminated\nFAIL\tgithub.com/oss-org/maitake/pkg/docs [setup failed]\nFAIL\n\n---"
+      },
+      {
+        "id": "S5:C249",
+        "resolvedId": "S5:C249",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maitake",
+        "title": "MAI_BUG",
+        "ts": 1785372469233,
+        "text": "[tool_out] vet: pkg/docs/docs_wipe_repro_test.go:146:12: string literal not terminated\n\n---"
+      },
+      {
+        "id": "S10:C140",
+        "resolvedId": "S10:C140",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780030966957,
+        "text": "I have the answer. Let me state it straight.\n\n## What I got wrong — you're right, I dropped a fork feature\n\n`fix/reload-auth-storage` (commit `d3089afe`, fork-authored May 20) is **genuinely missing** from the rebased main. Confirmed by reading the actual source, not branch metadata:\n\n- **Current main `model-registry.ts` `refresh()`** (line 431): clears configs, `resetApiProviders()`, `resetOAuthProviders()`, `loadModels()` — but does **not** call `this.authStorage.reload()`.\n- **Current main `agent-session.ts` `re"
+      },
+      {
+        "id": "S10:C154",
+        "resolvedId": "S10:C154",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780031841600,
+        "text": "[tool_out] === Precise SOURCE presence in current main for every fork-branch feature ===\n\n ❌ session index cache (fast /resume)\n ❌ session-selector tree visualization\n ❌ mesh immediate delivery in busy sessions\n ❌ abort signal listener leak fix\n ❌ faster startup short-circuit --version\n ❌ bypass jiti under bun\n ❌ install npm pkgs to ~/.pi/agent/npm\n ❌ /reload auth+model wiring\n ❌ chat-only mode Ctrl+Y (coding-agent src)\n ❌ message timestamps (interactive src)\n ❌ reversed tree session selector\n\n=== git grep raw hits"
+      },
+      {
+        "id": "S8:C313",
+        "resolvedId": "S52:C313",
+        "verified": true,
+        "snapped": "chunk-id",
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "code:pi-agent",
+        "ts": 1772193170000,
+        "text": "File: packages/coding-agent/docs/terminal-setup.md:1-70\n# Terminal Setup\n\nPi uses the [Kitty keyboard protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/) for reliable modifier key detection. Most modern terminals support this protocol, but some require configuration.\n\n## Kitty, iTerm2\n\nWork out of the box.\n\n## Ghostty\n\nAdd to your Ghostty config (`~/.config/ghostty/config`):\n\n```\nkeybind = alt+backspace=text:\\x1b\\x7f\nkeybind = shift+enter=text:\\n\n```\n\n## WezTerm\n\nCreate `~/.wezterm.lua`:\n\n```lua\nlocal wez"
+      },
+      {
+        "id": "S7:C174",
+        "resolvedId": "S7:C174",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783719258306,
+        "text": "That's the smoking gun: `~/.bun/bin/pi` → `dist/pi`, a **Bun-compiled Mach-O binary** dated **May 17** (the old 0.80.3). Regular `npm run build` only produces `dist/cli.js` (JS) — it does **not** recompile the `dist/pi` SEA binary the symlink points at. So you're still running the old compiled binary. Let me find the command that builds `dist/pi`."
+      }
+    ]
+  }
+}

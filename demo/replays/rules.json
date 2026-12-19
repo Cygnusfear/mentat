@@ -1,0 +1,296 @@
+{
+  "lens": "rules",
+  "recordedAt": "2026-12-18",
+  "fts": {
+    "queryTerms": [
+      "scan",
+      "mistakes",
+      "bad",
+      "habits",
+      "process",
+      "failures",
+      "recurred",
+      "caused",
+      "rework",
+      "different",
+      "repositories",
+      "draft"
+    ],
+    "searchMs": 1.16,
+    "hits": [
+      {
+        "id": "S14:C207",
+        "repo": "maiboard",
+        "title": "Contributor SURFACE",
+        "ts": 1778236481388,
+        "text": "| Commit | What |\n|---|---|\n| `aea05ca` | wire strip controller into shell — Cmd+Shift+L toggles strip mode, Cmd+Arrows focus, Cmd+Shift+Arrows move |\n| `f84378f` | strip layout engine — Niri JS port from `surface/native/src/strip_layout.zig`, 16/16 unit tests"
+      },
+      {
+        "id": "S14:C192",
+        "repo": "maiboard",
+        "title": "Contributor SURFACE",
+        "ts": 1778207443369,
+        "text": "[tool_out] ReviewFile cleaned of draft/setDraft pass-through\n1: 356: const submitComment = useCallback(async (draft: string) => {\n2: 357: if (!composer || !draft.trim()) return;\n3: 361: const wrapped = `[review ${composer.file}:${range}] ${draft.trim()}`;\n4: 6"
+      },
+      {
+        "id": "S52:C1009",
+        "repo": "pi-agent",
+        "title": "code:pi-agent",
+        "ts": 1772193170000,
+        "text": "File: packages/pods/docs/gml-4.5.md:141-189\nIf you encounter `flash infer` issues, use `VLLM_ATTENTION_BACKEND=XFORMERS` as a temporary replacement. You can also\nspecify `TORCH_CUDA_ARCH_LIST='9.0+PTX'` to use `flash infer` (different GPUs have different TORCH"
+      },
+      {
+        "id": "S28:C18",
+        "repo": "maitake",
+        "title": "CRDT fix",
+        "ts": 1775217687540,
+        "text": "[tool_out] ---\nname: delphi\ndescription: Use when the user asks to \"use delphi\", \"ask delphi\", or wants multiple parallel oracle investigations of the same question to discover divergent insights. Delegates to multiple oracle workers simultaneously with identi"
+      }
+    ]
+  },
+  "answer": "Four recurring process failures across these sessions, each with receipts.\n\n**1. Rebuild and exercise the artifact the human actually runs before saying \"done\".**\nSource edits and `dist/*.js` are not the product; the compiled binary and installed vsix are.\n- [S6:C44] \"no it really isn't available, I restarted, maybe you built it wrong?\" → [S6:C46] the binary comes from `build:binary`, not `npm run build` → [S6:C52] selectable only after rebuild.\n- [S7:C169] \"I tried to reload my pi and gpt isn't showing up\" → [S7:C174] `~/.bun/bin/pi` pointed at a stale compiled binary → [S7:C176] rebuild fixed it.\n- [S9:C36] \"zero tickets in vscode maiboard\" → [S9:C38] \"The fix I wrote only edited source — it was never built into a .vsix or installed, so reloading the extension couldn't have picked it up. That's on me.\"\n\n**2. Never resolve a rebase conflict with a blind \"keep ours\"/\"keep HEAD\"; read both sides' intent, and re-check for silently dropped work afterwards.**\n- [S20:C112] \"Auto-resize in current agent-session.ts: NOT FOUND - LOST\" after an ours-take → [S20:C116] had to restore it by hand.\n- [S10:C129] \"the update dropped for example my /reload also reloads current anthropic auth/login? ... it looks like you've just discarded customizations we had\".\n- [S8:C220] \"why the [redacted] is my pi pointing at .bun/bin/pi again\" — the verified rebase tip was never actually promoted into the tree being run.\n\n**3. Classify a failing test by running it on clean upstream first, and never edit the expectation to match your own output.**\n- [S7:C234] \"Confirmed pre-existing: the test fails identically on clean main with #2 stashed.\"\n- [S7:C239]–[S7:C240] the same assertion was flipped back and forth by rewriting `providers.test.ts` to the observed `2.9879` values instead of resolving which side was correct.\n- [S7:C121]→[S7:C129] an \"alarm\" that fork logic was lost turned out to be upstream's own rename (\"v0.80.3 itself has xhigh:'max' ... nothing fork was lost\").\n\n**4. Investigate with your own tools before asking the human to assemble the facts; calibrate a search before trusting a negative result.**\n- [S10:C140] asked the human for the canonical branch list → [S10:C142] \"1 how about you figure it out\".\n- [S10:C154]–[S10:C156] a grep returned all-absent including for symbols that certainly exist; only after calibrating against known-present symbols ([S10:C156]) did the verdicts mean anything.\n- [S8:C215] \"well fix it huh\" → [S8:C220] same theme: do the remediation, don't hand back a diagnosis.",
+  "done": {
+    "status": "completed",
+    "sessions": 52,
+    "inputTokens": 3148385,
+    "cachedTokens": 3148288,
+    "outputTokens": 3282,
+    "reasoningTokens": 2590,
+    "firstTextMs": 65247,
+    "totalMs": 74968,
+    "costUsd": 0.0331,
+    "citations": [
+      {
+        "id": "S6:C44",
+        "resolvedId": "S6:C44",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "can you see if kimi for coding model is the...",
+        "ts": 1784351016517,
+        "text": "no it really isn't avialable, I restarted, maybe you built it worng?"
+      },
+      {
+        "id": "S6:C46",
+        "resolvedId": "S6:C44",
+        "verified": true,
+        "snapped": "neighbor-quote",
+        "offsetChunks": -2,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "can you see if kimi for coding model is the...",
+        "ts": 1784351016517,
+        "text": "no it really isn't avialable, I restarted, maybe you built it worng?"
+      },
+      {
+        "id": "S6:C52",
+        "resolvedId": "S6:C52",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "can you see if kimi for coding model is the...",
+        "ts": 1784351124009,
+        "text": "[tool_out] ✓ Communicated to user."
+      },
+      {
+        "id": "S7:C169",
+        "resolvedId": "S7:C169",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783719181985,
+        "text": "I tried to reload my pi and gpt isn't showing up"
+      },
+      {
+        "id": "S7:C174",
+        "resolvedId": "S7:C174",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783719258306,
+        "text": "That's the smoking gun: `~/.bun/bin/pi` → `dist/pi`, a **Bun-compiled Mach-O binary** dated **May 17** (the old 0.80.3). Regular `npm run build` only produces `dist/cli.js` (JS) — it does **not** recompile the `dist/pi` SEA binary the symlink points at. So you're still running the old compiled binary. Let me find the command that builds `dist/pi`."
+      },
+      {
+        "id": "S7:C176",
+        "resolvedId": "S7:C176",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783719283290,
+        "text": "Exact cause found. The binary you run (`dist/pi`, compiled Jul 8, v0.80.3) is built by a **separate** command — `build:binary` (a `bun build --compile`) — which plain `npm run build` doesn't invoke. So my earlier build updated the JS but not the compiled binary your symlink points at. Rebuilding it now."
+      },
+      {
+        "id": "S9:C36",
+        "resolvedId": "S9:C36",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maiboard",
+        "title": "Maiboarding showing 0 tickets",
+        "ts": 1780357411391,
+        "text": "zero tickets in vscode maiboard"
+      },
+      {
+        "id": "S9:C38",
+        "resolvedId": "S9:C36",
+        "verified": true,
+        "snapped": "neighbor-quote",
+        "offsetChunks": -2,
+        "sessionExists": true,
+        "repo": "maiboard",
+        "title": "Maiboarding showing 0 tickets",
+        "ts": 1780357411391,
+        "text": "zero tickets in vscode maiboard"
+      },
+      {
+        "id": "S20:C112",
+        "resolvedId": "S20:C112",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Update pi to upstream 0.69",
+        "ts": 1776970320215,
+        "text": "[tool_out] === CHANGES LOST FROM ORIGINAL ===\nFiles with differences:\n(none - wait, we saw diffs above...)\n\nAuto-resize in current agent-session.ts: NOT FOUND - LOST\nsetWorkingIndicator in current types.ts: 153:\tsetWorkingIndicator(options?: WorkingIndicatorOptions): void;\n\naddAutocompleteProvider in current types.ts: 214:\taddAutocompleteProvider(factory: AutocompleteProviderFactory): void;\n\n🙈 41.9% (107k/256k CONTEXT) [redacted] threshold — start distilling state into $ vars + session.save()\n---"
+      },
+      {
+        "id": "S20:C116",
+        "resolvedId": "S20:C112",
+        "verified": true,
+        "snapped": "neighbor-quote",
+        "offsetChunks": -4,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Update pi to upstream 0.69",
+        "ts": 1776970320215,
+        "text": "[tool_out] === CHANGES LOST FROM ORIGINAL ===\nFiles with differences:\n(none - wait, we saw diffs above...)\n\nAuto-resize in current agent-session.ts: NOT FOUND - LOST\nsetWorkingIndicator in current types.ts: 153:\tsetWorkingIndicator(options?: WorkingIndicatorOptions): void;\n\naddAutocompleteProvider in current types.ts: 214:\taddAutocompleteProvider(factory: AutocompleteProviderFactory): void;\n\n🙈 41.9% (107k/256k CONTEXT) [redacted] threshold — start distilling state into $ vars + session.save()\n---"
+      },
+      {
+        "id": "S10:C129",
+        "resolvedId": "S10:C129",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780030305635,
+        "text": "the update dropped for example my /reload also reloads current ahtropic auth/login? we had a way I could login in one tui / reload in another and it'd pick up the login instead of something else. so it looks like you've just discarded customizations we had in pi-agent?!"
+      },
+      {
+        "id": "S8:C220",
+        "resolvedId": "S8:C219",
+        "verified": true,
+        "snapped": "neighbor-quote",
+        "offsetChunks": -1,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781560881616,
+        "text": "why the [redacted] is my pi pointing at .bun/bin/pi again and not at our [redacted] own dist"
+      },
+      {
+        "id": "S7:C234",
+        "resolvedId": "S52:C234",
+        "verified": true,
+        "snapped": "chunk-id",
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "code:pi-agent",
+        "ts": 1772193170000,
+        "text": "File: packages/ai/test/tool-call-id-normalization.test.ts:1-140\n/**\n * Tool Call ID Normalization Tests\n *\n * Tests that tool call IDs from OpenAI Responses API (github-copilot, openai-codex, opencode)\n * are properly normalized when sent to other providers.\n *\n * OpenAI Responses API generates IDs in format: {call_id}|{id}\n * where {id} can be 400+ chars with special characters (+, /, =).\n *\n * Regression test for: https://github.com/badlogic/pi-mono/issues/1022\n */\n\nimport { Type } from \"@sinclair/typebox\";\nimpor"
+      },
+      {
+        "id": "S7:C239",
+        "resolvedId": "S52:C239",
+        "verified": true,
+        "snapped": "chunk-id",
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "code:pi-agent",
+        "ts": 1772193170000,
+        "text": "File: packages/ai/test/tool-call-without-result.test.ts:281-313\n},\n );\n\n it.skipIf(!antigravityToken)(\n \"claude-sonnet-4-5 - should filter out tool calls without corresponding tool results\",\n { retry: 3, timeout: 30000 },\n async () => {\n const model = getModel(\"google-antigravity\", \"claude-sonnet-4-5\");\n await testToolCallWithoutResult(model, { apiKey: antigravityToken });\n },\n );\n\n it.skipIf(!antigravityToken)(\n \"gpt-oss-120b-medium - should filter out tool calls without corresponding tool results\",\n { retry: 3, t"
+      },
+      {
+        "id": "S7:C240",
+        "resolvedId": "S52:C240",
+        "verified": true,
+        "snapped": "chunk-id",
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "code:pi-agent",
+        "ts": 1772193170000,
+        "text": "File: packages/ai/test/total-tokens.test.ts:1-140\n/**\n * Test totalTokens field across all providers.\n *\n * totalTokens represents the total number of tokens processed by the LLM,\n * including input (with cache) and output (with thinking). This is the\n * base for calculating context size for the next request.\n *\n * - OpenAI Completions: Uses native total_tokens field\n * - OpenAI Responses: Uses native total_tokens field\n * - Google: Uses native totalTokenCount field\n * - Anthropic: Computed as input + output + cach"
+      },
+      {
+        "id": "S7:C121",
+        "resolvedId": "S7:C121",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783718205755,
+        "text": "gpt-5.4 windows are exactly on target (openai/codex/azure=1.05M, opencode=272k). Let me confirm gpt-5.6 landed, the fork's xhigh/kimi logic survived, then run the fork's gpt-5.4 test."
+      },
+      {
+        "id": "S7:C129",
+        "resolvedId": "S7:C129",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783718342404,
+        "text": "Key correction: v0.80.3 **itself** has `xhigh:\"max\"` (6 occurrences) — so these were never fork customizations. Upstream **renamed** `xhigh:\"max\"` → `max:\"max\"` between v0.80.3 and v0.80.6 (part of the new native max thinking level). The rebased HEAD correctly adopted upstream's newer naming — nothing fork was lost. Let me confirm the same for the kimi mirror set and copilot override."
+      },
+      {
+        "id": "S10:C140",
+        "resolvedId": "S10:C140",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780030966957,
+        "text": "I have the answer. Let me state it straight.\n\n## What I got wrong — you're right, I dropped a fork feature\n\n`fix/reload-auth-storage` (commit `d3089afe`, fork-authored May 20) is **genuinely missing** from the rebased main. Confirmed by reading the actual source, not branch metadata:\n\n- **Current main `model-registry.ts` `refresh()`** (line 431): clears configs, `resetApiProviders()`, `resetOAuthProviders()`, `loadModels()` — but does **not** call `this.authStorage.reload()`.\n- **Current main `agent-session.ts` `re"
+      },
+      {
+        "id": "S10:C142",
+        "resolvedId": "S10:C142",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780031082906,
+        "text": "1 how about you figure it out"
+      },
+      {
+        "id": "S10:C154",
+        "resolvedId": "S10:C154",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780031841600,
+        "text": "[tool_out] === Precise SOURCE presence in current main for every fork-branch feature ===\n\n ❌ session index cache (fast /resume)\n ❌ session-selector tree visualization\n ❌ mesh immediate delivery in busy sessions\n ❌ abort signal listener leak fix\n ❌ faster startup short-circuit --version\n ❌ bypass jiti under bun\n ❌ install npm pkgs to ~/.pi/agent/npm\n ❌ /reload auth+model wiring\n ❌ chat-only mode Ctrl+Y (coding-agent src)\n ❌ message timestamps (interactive src)\n ❌ reversed tree session selector\n\n=== git grep raw hits"
+      },
+      {
+        "id": "S10:C156",
+        "resolvedId": "S10:C156",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780031860216,
+        "text": "[tool_out] === CALIBRATE: known symbols must return hits ===\ngetAgentDir (working tree rg): 0\ngetAgentDir (git grep main, no pathspec): 15\nprocess.versions.bun (working tree): 4\n\n=== Now probe each feature in CURRENT WORKING TREE (= main, clean) with rg, src only ===\n ❌ /reload auth+model wiring (refresh calls reload)\n ❌ session index cache\n ✅ session tree viz (bracket/┬)\n packages/tui/src/components/markdown.ts\n ❌ mesh immediate delivery busy\n ❌ abort listener leak fix\n ✅ bypass jiti under bun\n packages/coding-age"
+      },
+      {
+        "id": "S8:C215",
+        "resolvedId": "S8:C215",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781559814987,
+        "text": "All three are delayed deliveries of work already completed and acted on — the build (exit 0), the status poll, and the `image-models` restore (you approved the checkout; tree is clean). The garbled `md5` line was a mangled pipe in that diagnostic, but the actual restore succeeded and I already verified `main` is clean.\n\nNothing new to do. Net state stands: `main` rebased onto v0.79.4 at `72382c1b`, build green, smoke test passed, GLM-5.2 supported. Parked — your only open call is the force-push to origin."
+      }
+    ]
+  }
+}

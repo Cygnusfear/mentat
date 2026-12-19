@@ -1,0 +1,118 @@
+diff --git a/maitake/pkg/docs/docs.go b/maitake/pkg/docs/docs.go
+index 6a814c2..d4190ef 100644
+--- a/maitake/pkg/docs/docs.go
++++ b/maitake/pkg/docs/docs.go
+@@ -216,28 +216,9 @@ func SyncDocs(engine notes.Engine, repoPath string, cfg Config, opts ...SyncOpti
+ 			}
+ 			if !dryRun {
+ 				absPath := filepath.Join(repoPath, targetPath)
+-				// If a file already lives here (e.g. under a stale or mismatched
+-				// mai-id), its body is the user's content and is inviolable: only
+-				// correct the header and ingest the file's body into the note. We
+-				// must never overwrite the on-disk body with state.Body here.
+-				if data, rerr := os.ReadFile(absPath); rerr == nil {
+-					_, fileBody := ParseFrontmatter(string(data))
+-					if err := StampDocID(absPath, id); err != nil {
+-						continue
+-					}
+-					if strings.TrimSpace(fileBody) != "" && fileBody != state.Body {
+-						engine.Append(notes.AppendOptions{
+-							TargetID: id,
+-							Kind:     "event",
+-							Field:    "body",
+-							Body:     fileBody,
+-						})
+-					}
+-					engine.Append(notes.AppendOptions{
+-						TargetID: id,
+-						Kind:     "event",
+-						Field:    "lastsync",
+-						Body:     fileBody,
+-					})
+-					result.Written = append(result.Written, targetPath)
+-					continue
+-				}
+ 				if err := WriteDocFile(absPath, id, state.Body); err != nil {
+ 					continue
+ 				}
+diff --git a/maiboard/packages/server/src/views/store.ts b/maiboard/packages/server/src/views/store.ts
+index 3e10a72..9c02b18 100644
+--- a/maiboard/packages/server/src/views/store.ts
++++ b/maiboard/packages/server/src/views/store.ts
+@@ -119,10 +119,6 @@ const DEFAULT_LIST_VIEW: SavedView = {
+     id: "triage01",
+     name: "Open & In Progress",
+     filters: [
+       { id: "default-status", field: "status", operator: "any_of", value: ["open", "in_progress"] },
+-      // Boards are for WORK — knowledge records (constraints, warnings,
+-      // docs, ADRs) stay out of the default views; remove the chip to see them.
+-      { id: "default-kind", field: "kind", operator: "any_of", value: ["ticket"] },
+     ],
+     sortField: "created",
+     sortDir: "desc",
+diff --git a/maiboard/packages/board/src/stores/view-store.ts b/maiboard/packages/board/src/stores/view-store.ts
+index 87d8978..81d9c38 100644
+--- a/maiboard/packages/board/src/stores/view-store.ts
++++ b/maiboard/packages/board/src/stores/view-store.ts
+@@ -30,18 +30,10 @@ export const useViewStore = create<ViewState>((set, get) => ({
+   loading: false,
+ 
+   fetchViews: async (projectId) => {
+-    const changingProject = get().viewsProjectId !== projectId;
+-    set({
+-      viewsProjectId: projectId,
+-      loading: true,
+-      ...(changingProject ? { views: [], activeViewId: null, dirty: false } : {}),
+-    });
++    set({ loading: true });
+     try {
+       const views = await getViews(projectId);
+-      // A slower response from the previous project must never replace the
+-      // current project's views.
+-      if (get().viewsProjectId !== projectId) return;
+       const current = get().activeViewId;
+       set({
+         views,
+diff --git a/pi-agent/packages/coding-agent/src/core/compaction/compaction.ts b/pi-agent/packages/coding-agent/src/core/compaction/compaction.ts
+index 70ff8a7..91c8c72 100644
+--- a/pi-agent/packages/coding-agent/src/core/compaction/compaction.ts
++++ b/pi-agent/packages/coding-agent/src/core/compaction/compaction.ts
+@@ -223,14 +223,6 @@ export function shouldCompact(contextTokens: number, contextWindow: number, sett
+  * This is conservative (overestimates tokens).
+  */
+ export function estimateTokens(message: AgentMessage): number {
+-	try {
+-		return estimateTokensUnsafe(message);
+-	} catch {
+-		return 0;
+-	}
+-}
+-
+-function estimateTokensUnsafe(message: AgentMessage): number {
+ 	let chars = 0;
+ 
+ 	switch (message.role) {
+diff --git a/pi-agent/packages/coding-agent/src/utils/sleep.ts b/pi-agent/packages/coding-agent/src/utils/sleep.ts
+index 843d90b..948f93c 100644
+--- a/pi-agent/packages/coding-agent/src/utils/sleep.ts
++++ b/pi-agent/packages/coding-agent/src/utils/sleep.ts
+@@ -8,18 +8,11 @@ export function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+ 			return;
+ 		}
+ 
+-		const onAbort = () => {
++		const timeout = setTimeout(resolve, ms);
++
++		signal?.addEventListener("abort", () => {
+ 			clearTimeout(timeout);
+ 			reject(new Error("Aborted"));
+-		};
+-		const timeout = setTimeout(() => {
+-			signal?.removeEventListener("abort", onAbort);
+-			resolve();
+-		}, ms);
+-
+-		signal?.addEventListener("abort", onAbort, { once: true });
++		});
+ 	});
+ }

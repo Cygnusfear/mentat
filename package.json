@@ -1,0 +1,16 @@
+{
+  "name": "mentat",
+  "version": "0.1.0",
+  "description": "Standalone long-context cross-session Mentat CLI & web console for SubQ Savant 1.4 (4M context)",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "mentat": "./bin/mentat.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "start": "bun ./bin/mentat.ts",
+    "demo": "bun ./bin/mentat.ts serve --demo",
+    "build:static": "bun ./scripts/build-static.ts"
+  }
+}

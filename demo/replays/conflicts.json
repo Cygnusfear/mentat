@@ -1,0 +1,262 @@
+{
+  "lens": "conflicts",
+  "recordedAt": "2026-12-18",
+  "fts": {
+    "queryTerms": [
+      "find",
+      "top",
+      "cases",
+      "contradicted",
+      "relied",
+      "overturned",
+      "measurement",
+      "broke",
+      "cross",
+      "repo",
+      "contract",
+      "header"
+    ],
+    "searchMs": 1.84,
+    "hits": [
+      {
+        "id": "S30:C316",
+        "repo": "maitake",
+        "title": "can you pick this up? mai-hymz",
+        "ts": 1774796878807,
+        "text": "[tool_out] --- PASS: TestEngineAdversarial/find_and_list_edge_cases/find_supports_combined_filters_and_empty_slice_semantics/status (0.00s)\n --- PASS: TestEngineAdversarial/find_and_list_edge_cases/find_supports_combined_filters_and_empty_slice_semantics/tag ("
+      },
+      {
+        "id": "S10:C232",
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780034272372,
+        "text": "The failing test runs the real CLI with `--fork ... --session-id existing-id -p hi` and expects rejection *before* any API call — but it made an API call (quota error), so the guard didn't fire. I must rule out that my index cache broke the collision lookup. L"
+      },
+      {
+        "id": "S24:C11",
+        "repo": "maitake",
+        "title": "Add mai repo harness for context visibility",
+        "ts": 1775340846197,
+        "text": "[tool_out] ---\nname: mai-agent\ndescription: Use when working in any git repo with maitake. Check for notes before touching files, leave notes after meaningful work. This is the base agent contract — all other mai skills build on it.\n---\n\n# Mai Agent — Arrival "
+      },
+      {
+        "id": "S6:C113",
+        "repo": "pi-agent",
+        "title": "can you see if kimi for coding model is the...",
+        "ts": 1784352273350,
+        "text": "[tool_out] feat(coding-agent): restore /reload cross-CLI auth propagation\nRe-applies fork commit d3089afe (fix/reload-auth-storage), which was never\nmerged into main and was lost when the fork base moved to v0.77.0.\n\nagentSession.reload() called resetApiProvid"
+      }
+    ]
+  },
+  "answer": "👑 Five genuine cases in the records:\n\n**1. GPT-5.4 context window: a live measurement later overruled**\n- Measured: `S20:C502`, `S20:C504` — real Codex calls succeeded to 271.5K input tokens and failed at 271.8K/272K with \"input exceeds the context window\"; conclusion \"272K cap is basically correct in practice\".\n- Later kept 1.05M anyway: `S8:C79` (decision \"Keep our 1.05M gpt-5.4 override\"), `S7:C55`–`S7:C56` (\"keep ours, it's not a bug\"), with a code comment asserting it was \"verified against the live transport\" (`S7:C68`).\n- Repo pi-agent; `packages/ai/scripts/generate-models.ts`, `packages/ai/src/models.generated.ts`.\n\n**2. The same task triplicated across three parallel sessions**\n- `S38:C2`, `S39:C2`, `S40:C2` are the identical prompt (reverse the /resume tree), and the investigations are clones — e.g. the same ASCII proposals at `S38:C10`, `S39:C10`, `S40:C10`.\n- No session references another; each re-read the same files and re-derived the same design. Repo pi-agent.\n\n**3. Duplicated fork-feature audit with the same conclusion**\n- `S11:C140`: \"one genuine casualty: `fix/reload-auth-storage`.\"\n- `S10:C140`, ~30 minutes later: \"`fix/reload-auth-storage` (commit `d3089afe`) is genuinely missing from the rebased main\" — the whole branch-vs-main audit re-run, never citing the earlier finding. Repo pi-agent.\n\n**4. A bug report's safety argument contradicted by verification**\n- Report at `S5:C2`: \"the archive/devtools callers pass wildcards → prefix behavior is untouched → no regression\".\n- Verification at `S5:C12`/`S5:C13`: those devtools-path functions have zero production callers (dead git-appraise code), so the \"no regression\" argument was vacuous, not reassuring. Repo maitake; `pkg/git/git.go`.\n\n**5. One feature implemented twice because the first work was lost**\n- Done and committed: `S44:C202` (`d59276d3` \"add message timestamps and chat-only mode (Ctrl+Y)\").\n- Later found absent: `S10:C154` (\"MISSING chat-only mode Ctrl+Y\", \"MISSING message timestamps\"), then re-implemented: `S10:C267` (`335d030b`, same title). Repo pi-agent; `modes/interactive/interactive-mode.ts`, `components/message-timestamp.ts`.",
+  "done": {
+    "status": "completed",
+    "sessions": 52,
+    "inputTokens": 3148394,
+    "cachedTokens": 3148288,
+    "outputTokens": 12027,
+    "reasoningTokens": 11411,
+    "firstTextMs": 192440,
+    "totalMs": 201775,
+    "costUsd": 0.0375,
+    "citations": [
+      {
+        "id": "S20:C502",
+        "resolvedId": "S20:C502",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Update pi to upstream 0.69",
+        "ts": 1777035513121,
+        "text": "I’m tightening the cutoff a bit more so we have a cleaner number than just “between 270k and 272k.”"
+      },
+      {
+        "id": "S20:C504",
+        "resolvedId": "S20:C504",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Update pi to upstream 0.69",
+        "ts": 1777035560860,
+        "text": "👑🐉 Ran it.\n\nSetup:\n- model: `openai-codex/gpt-5.5`\n- minimal system prompt: `Reply exactly OK.`\n- no tools, no extensions, no context files, no session\n- giant prompt file of repeated `cat`\n- live Codex auth\n\n### Current build: metadata says 400K\nObserved actual behavior:\n\n- `250000` words → passed \n - input tokens: `250063`\n- `260000` words → passed \n - input tokens: `260063`\n- `270000` words → passed \n - input tokens: `270063`\n- `271000` words → passed \n - input tokens: `271063`\n- `271500` words → passed \n - in"
+      },
+      {
+        "id": "S8:C79",
+        "resolvedId": "S8:C79",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781555506261,
+        "text": "The Maintainer picked **keep-105m**: keep our 1.05M GPT-5.4 override, target the v0.79.4 tag. Let me record that decision as an ADR (it deliberately overrides upstream's billing-hazard cap, so the trail matters), then confirm readiness."
+      },
+      {
+        "id": "S7:C55",
+        "resolvedId": "S7:C55",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783717583880,
+        "text": "keep ours, it's not a bug"
+      },
+      {
+        "id": "S7:C56",
+        "resolvedId": "S7:C55",
+        "verified": true,
+        "snapped": "neighbor-quote",
+        "offsetChunks": -1,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783717583880,
+        "text": "keep ours, it's not a bug"
+      },
+      {
+        "id": "S7:C68",
+        "resolvedId": "S7:C68",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783717862864,
+        "text": "[tool_out] edits matched: {\"e1\":true,\"e2\":true,\"e3a\":true,\"e3b\":true}\n---"
+      },
+      {
+        "id": "S38:C2",
+        "resolvedId": "S38:C2",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "reverse-tree",
+        "ts": 1772190386073,
+        "text": "I have a crazy question- in the /resume view- the hierarchy of trees goes from 'first (left) to last (right)'\n\n/workspace/Screenshots/Screenshot\\ 2026-02-27\\ at\\ 12.01.57.png\n\nwould it be possible to reverse that direction (and still make it look good)- maybe you can ascii it for me"
+      },
+      {
+        "id": "S39:C2",
+        "resolvedId": "S39:C2",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Reverse tree hierarchy in resume view",
+        "ts": 1772190386073,
+        "text": "I have a crazy question- in the /resume view- the hierarchy of trees goes from 'first (left) to last (right)'\n\n/workspace/Screenshots/Screenshot\\ 2026-02-27\\ at\\ 12.01.57.png\n\nwould it be possible to reverse that direction (and still make it look good)- maybe you can ascii it for me"
+      },
+      {
+        "id": "S40:C2",
+        "resolvedId": "S40:C2",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Reverse tree hierarchy in resume view",
+        "ts": 1772190386073,
+        "text": "I have a crazy question- in the /resume view- the hierarchy of trees goes from 'first (left) to last (right)'\n\n/workspace/Screenshots/Screenshot\\ 2026-02-27\\ at\\ 12.01.57.png\n\nwould it be possible to reverse that direction (and still make it look good)- maybe you can ascii it for me"
+      },
+      {
+        "id": "S38:C10",
+        "resolvedId": "S38:C10",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "reverse-tree",
+        "ts": 1772190605809,
+        "text": "Good question — forks make this interesting. Let me look at the tree-building code I just read, then sketch some options.\n\nHere's the current vs a few reversed approaches:\n\n```\n═══════════════════════════════════════════════════════════════\n CURRENT — root-first, children indent right (└─ = \"forked into\")\n═══════════════════════════════════════════════════════════════\n\nLINEAR CHAIN:\n Dreaming on bhakti 906 6d\n └─ Dreaming on bhakti 1798 5d\n └─ Dreaming on bhakti 2182 4d\n └─ Dreaming on bhakti 2636 3d\n └─ Dreaming o"
+      },
+      {
+        "id": "S39:C10",
+        "resolvedId": "S39:C10",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Reverse tree hierarchy in resume view",
+        "ts": 1772190605809,
+        "text": "Good question — forks make this interesting. Let me look at the tree-building code I just read, then sketch some options.\n\nHere's the current vs a few reversed approaches:\n\n```\n═══════════════════════════════════════════════════════════════\n CURRENT — root-first, children indent right (└─ = \"forked into\")\n═══════════════════════════════════════════════════════════════\n\nLINEAR CHAIN:\n Dreaming on bhakti 906 6d\n └─ Dreaming on bhakti 1798 5d\n └─ Dreaming on bhakti 2182 4d\n └─ Dreaming on bhakti 2636 3d\n └─ Dreaming o"
+      },
+      {
+        "id": "S40:C10",
+        "resolvedId": "S40:C10",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Reverse tree hierarchy in resume view",
+        "ts": 1772190605809,
+        "text": "Good question — forks make this interesting. Let me look at the tree-building code I just read, then sketch some options.\n\nHere's the current vs a few reversed approaches:\n\n```\n═══════════════════════════════════════════════════════════════\n CURRENT — root-first, children indent right (└─ = \"forked into\")\n═══════════════════════════════════════════════════════════════\n\nLINEAR CHAIN:\n Dreaming on bhakti 906 6d\n └─ Dreaming on bhakti 1798 5d\n └─ Dreaming on bhakti 2182 4d\n └─ Dreaming on bhakti 2636 3d\n └─ Dreaming o"
+      },
+      {
+        "id": "S11:C140",
+        "verified": false,
+        "sessionExists": true
+      },
+      {
+        "id": "S10:C140",
+        "resolvedId": "S10:C140",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780030966957,
+        "text": "I have the answer. Let me state it straight.\n\n## What I got wrong — you're right, I dropped a fork feature\n\n`fix/reload-auth-storage` (commit `d3089afe`, fork-authored May 20) is **genuinely missing** from the rebased main. Confirmed by reading the actual source, not branch metadata:\n\n- **Current main `model-registry.ts` `refresh()`** (line 431): clears configs, `resetApiProviders()`, `resetOAuthProviders()`, `loadModels()` — but does **not** call `this.authStorage.reload()`.\n- **Current main `agent-session.ts` `re"
+      },
+      {
+        "id": "S5:C2",
+        "resolvedId": "S5:C2",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maitake",
+        "title": "MAI_BUG",
+        "ts": 1785350412480,
+        "text": "can you look into this:\n\n The bugs aren't new — they've existed since day one.\n - The getRefHashes wildcard-only guard: commit b423522, 2026‑03‑28 — the project's first week. Its\n message is the tell: \"pkg/git adapted from [git-appraise] repository package.\" mai's git/notes-sync\n code is borrowed from Google's git-appraise (a code-review tool that stores notes under wildcard refs\n like refs/notes/devtools/*). mai then changed the model to a single concrete ref (refs/notes/maitake)\n but kept git-appraise's wildcard-"
+      },
+      {
+        "id": "S5:C12",
+        "resolvedId": "S5:C12",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maitake",
+        "title": "MAI_BUG",
+        "ts": 1785350496986,
+        "text": "[tool_out] === ref constants ===\npkg/git/types.go:27:\t// DefaultNotesRef is the primary maitake notes ref.\npkg/git/types.go:28:\tDefaultNotesRef NotesRef = \"refs/notes/maitake\"\npkg/git/git.go:36:\tnotesRefPrefix = \"refs/notes/\"\npkg/git/git.go:37:\tdevtoolsRefPrefix = \"refs/devtools/\"\npkg/git/git.go:38:\tremoteDevtoolsRefPrefix = \"refs/remoteDevtools/\"\npkg/git/git.go:1084:\trelativeNotesRef := strings.TrimPrefix(localNotesRef, notesRefPrefix)\npkg/git/git.go:1085:\treturn notesRefPrefix + \"remotes/\" + remote + \"/\" + relati"
+      },
+      {
+        "id": "S5:C13",
+        "resolvedId": "S5:C13",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maitake",
+        "title": "MAI_BUG",
+        "ts": 1785350512971,
+        "text": "Key finding: the devtools-path functions (`MergeArchives`, `PullNotesAndArchive`, `FetchAndReturnNewReviewHashes`) have **zero production callers** — they're dead code inherited from git-appraise. The report's \"archive/devtools callers are unaffected, backward compatible\" claim is therefore moot (there are no such callers). Let me now verify Bug 2 by reading the engine push/sync/hook region and `main.go`'s `withEngine`."
+      },
+      {
+        "id": "S44:C202",
+        "resolvedId": "S44:C202",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Add timestamp to user and model text",
+        "ts": 1771769541883,
+        "text": "[tool_out] [main d59276d3] feat(coding-agent): add message timestamps and chat-only mode (Ctrl+Y)\n 5 files changed, 133 insertions(+), 67 deletions(-)\n create mode 100644 packages/coding-agent/src/modes/interactive/components/message-timestamp.ts\n\nRunning formatting, linting, and type checking...\nnpm warn Unknown user config \"email\". This will stop working in the next major version of npm.\nnpm warn Unknown user config \"always-auth\". This will stop working in the next major version of npm.\n\n> pi-monorepo@0.0.3 check"
+      },
+      {
+        "id": "S10:C154",
+        "resolvedId": "S10:C154",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780031841600,
+        "text": "[tool_out] === Precise SOURCE presence in current main for every fork-branch feature ===\n\n ❌ session index cache (fast /resume)\n ❌ session-selector tree visualization\n ❌ mesh immediate delivery in busy sessions\n ❌ abort signal listener leak fix\n ❌ faster startup short-circuit --version\n ❌ bypass jiti under bun\n ❌ install npm pkgs to ~/.pi/agent/npm\n ❌ /reload auth+model wiring\n ❌ chat-only mode Ctrl+Y (coding-agent src)\n ❌ message timestamps (interactive src)\n ❌ reversed tree session selector\n\n=== git grep raw hits"
+      },
+      {
+        "id": "S10:C267",
+        "resolvedId": "S10:C267",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780034698064,
+        "text": "#6 splits cleanly: timestamps (small files + call-site wiring) and chat-only mode (Ctrl+Y toggle, mirrors the existing `thinking.toggle` pattern). I'll apply the small timestamp files now and offload the interactive-mode.ts mapping (timestamp call-sites + chat-only toggle/filter) to an RLM worker, since that file is huge and diverged."
+      }
+    ]
+  }
+}

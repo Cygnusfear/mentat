@@ -1,0 +1,180 @@
+{
+  "lens": "invariants",
+  "recordedAt": "2026-12-18",
+  "fts": {
+    "queryTerms": [
+      "extract",
+      "top",
+      "hard",
+      "won",
+      "technical",
+      "invariants",
+      "undocumented",
+      "api",
+      "hardware",
+      "quirks",
+      "fragile",
+      "operational"
+    ],
+    "searchMs": 1.67,
+    "hits": [
+      {
+        "id": "S8:C77",
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781554918884,
+        "text": "Still holding at the **20.01 [R] gate**. Waiting on you for:\n1. **GPT-5.4 context window** — adopt upstream's 272k (my recommendation) or keep our 1.05M override?\n2. **Rebase target** — v0.79.4 tag or upstream/main (+3 trivial commits)?\n3. Dismiss the stale `g"
+      },
+      {
+        "id": "S3:C68",
+        "repo": "pi-agent",
+        "title": "I think the openrouter catalog is in an...",
+        "ts": 1794293717229,
+        "text": "[tool_out] Script completed\nWall time 0.1 seconds\nOutput:\n\nWarning: truncated output (original token count: 11743)\nTotal output lines: 360\n\n==> text 1/6 <==\n== result 1 ==\n## Prompt manual\n\nRead one relevant bounded topic with `prompt_manual({ topic: \"<topic>\""
+      },
+      {
+        "id": "S4:C335",
+        "repo": "maiboard",
+        "title": "Add tag grouping and update default filters",
+        "ts": 1786186571617,
+        "text": "[tool_out] mai-w63amcy6 [active ] Maiboard saved-view identity and grouping invariants [maiboard,saved-view,grouping,invariant]\n\n🚨 CONTEXT CHECK REQUIRED — Run `session.tokens()` now. Context usage can change after compaction or a model switch; never act on a"
+      },
+      {
+        "id": "S52:C320",
+        "repo": "pi-agent",
+        "title": "code:pi-agent",
+        "ts": 1772193170000,
+        "text": "File: packages/coding-agent/docs/tui.md:1-140\n> pi can create TUI components. Ask it to build one for your use case.\n\n# TUI Components\n\nExtensions and custom tools can render custom TUI components for interactive user interfaces. This page covers the component"
+      }
+    ]
+  },
+  "answer": "Five invariants from these sessions that cost real time and would be easy to lose:\n\n**1. Work preservation at teardown must never be derived from exit status.**\nCrash → `assessment_crash` → `failed` → policy `{preserveBranch:false, preserveWorktree:false}` → `git worktree remove --force` + `git branch -D`. Committed work survives only as a dangling object until gc; uncommitted work is gone permanently. Measured on a real repo: `{\"worktreeExists\": false, \"branchExists\": false, \"commitObjectStillPresent\": true}`. The reasoning \"a failed run has nothing worth keeping\" is exactly backwards — a crashed worker is the only case where nothing was ever committed. Fixed by always preserving the branch and suffixing `.failed`. Proof: [S2:C40], analysis [S2:C46], fix [S2:C109].\n\n**2. `~/.bun/bin/pi` points at a compiled Bun binary, not the JS build.**\n`npm run build` emits `dist/cli.js` only; the symlink target is `dist/pi`, produced solely by `build:binary` (which also refreshes `dist/package.json`, the source of the version string). A full build + \"smoke test\" can therefore leave you running a weeks-old binary, and `/reload` cannot swap a compiled binary underneath a live process. Proof: [S8:C248], diagnosis [S8:C226].\n\n**3. An empty grep result is not evidence of absence.**\nA \"feature lost\" alarm started because a search over `packages/*/src` returned zero for everything, including symbols that definitely exist (`getAgentDir`). Calibrating against a known-present symbol first exposed the false negative, and the \"missing\" fork logic turned out to be upstream renames (`xhigh:\"max\"` → `max:\"max\"`, kimi CN mirror refactored inline). Always prove the probe can find something before trusting it to find nothing. Proof: [S10:C156], false alarm [S7:C131].\n\n**4. Advertised context windows are marketing; the backend enforces its own ceiling.**\nWith metadata saying 400K for `openai-codex/gpt-5.5`, live prompts passed at 271,500 words (271,563 input tokens) and failed at 271,800 with \"input exceeds the context window\" — so the real accepted limit is ~272K, and upstream's cap matches observation, not the docs' numbers. Measure at the boundary; don't trust the catalog. Proof: [S20:C504], corroborated by [S8:C466].\n\n**5. Node's default `execFile` buffer (1 MiB) silently turns a growing data set into an empty UI.**\n`mai --json ls --status=all` reached 1,106,291 bytes / 44k lines, crossed `maxBuffer: 1048576`, and the extension showed zero tickets. Use `spawn` + streaming chunk collection for any output that grows with data; a `maxBuffer` number is a wall you'll forget you built. Proof: [S9:C16], [S9:C24], fix [S9:C30].",
+  "done": {
+    "status": "completed",
+    "sessions": 52,
+    "inputTokens": 3148380,
+    "cachedTokens": 3148288,
+    "outputTokens": 2357,
+    "reasoningTokens": 1667,
+    "firstTextMs": 36518,
+    "totalMs": 45491,
+    "costUsd": 0.0327,
+    "citations": [
+      {
+        "id": "S2:C40",
+        "resolvedId": "S2:C40",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Investigate agent work persistence",
+        "ts": 1795017945807,
+        "text": "[tool_out] bun test v1.3.9 (cf6cdbbb)\n\n../../../../../../private/tmp/teams-crash-loss.test.ts:\nwarning: re-init: ignored --initial-branch=main\n│ No config files with names [\"lefthook\" \".lefthook\" \".config/lefthook\"] have been found in \"/private/var/folders/bm/63wk2mx14nv6ksn8qrl04gvh0000gn/T/crash-loss-DTVfMr\"\n│ No config files with names [\"lefthook\" \".lefthook\" \".config/lefthook\"] have been found in \"/private/var/folders/bm/63wk2mx14nv6ksn8qrl04gvh0000gn/T/crash-loss-DTVfMr/.worktrees/teams/1-impl\"\nfatal: Needed a"
+      },
+      {
+        "id": "S2:C46",
+        "resolvedId": "S2:C46",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Investigate agent work persistence",
+        "ts": 1795017970834,
+        "text": "Yes — it's by design in the teardown policy, and I reproduced it.\n\n**The chain**\n\n1. Worker work only exists in the worktree. Nothing commits during a run — `autoCommitWorktreeChanges` runs once, at teardown (`cleanup.ts:56`).\n2. Teardown policy is derived from exit status, `attemptPreservePolicy` (`v2/state.ts:258-271`). Branch preserved only for `done`, `quit`, `missing_finish`, `legacy_ambiguous`, `killed`, or persistent-resumable.\n3. A **crash** = non-zero exit or signal → `assessment_crash` (`leader.ts:1257`) "
+      },
+      {
+        "id": "S2:C109",
+        "resolvedId": "S2:C109",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Investigate agent work persistence",
+        "ts": 1795020135574,
+        "text": "[tool_out] a76253cd teams: a crashed worker keeps its work"
+      },
+      {
+        "id": "S8:C248",
+        "resolvedId": "S8:C248",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781561299764,
+        "text": "Fixed, and you were right to call it out.\n\n**What I screwed up:** my earlier \"smoke test\" ran `pi-test.sh`, which executes from source via `tsx`. That proved the source compiles — it never touched the binary your `pi` command actually runs. Useless as a real verification.\n\n**The actual problem (two parts):**\n1. `~/.bun/bin/pi` → `dist/pi`, a **native compiled binary**. That's only produced by `npm run build:binary` (bun `--compile`). My plain `npm run build` only makes `dist/cli.js` (the node entry) — it never rebu"
+      },
+      {
+        "id": "S8:C226",
+        "resolvedId": "S8:C226",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Rebase pi upstream changes",
+        "ts": 1781561000525,
+        "text": "Root cause: `config.ts` reads `VERSION` from a `package.json`, and **`dist/package.json` is stale at 0.77.0**. Plus the symlink points at the stale Jun-2 compiled binary. Let me see exactly how `config.ts` resolves `pkg`."
+      },
+      {
+        "id": "S10:C156",
+        "resolvedId": "S10:C156",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "timestamps",
+        "ts": 1780031860216,
+        "text": "[tool_out] === CALIBRATE: known symbols must return hits ===\ngetAgentDir (working tree rg): 0\ngetAgentDir (git grep main, no pathspec): 15\nprocess.versions.bun (working tree): 4\n\n=== Now probe each feature in CURRENT WORKING TREE (= main, clean) with rg, src only ===\n ❌ /reload auth+model wiring (refresh calls reload)\n ❌ session index cache\n ✅ session tree viz (bracket/┬)\n packages/tui/src/components/markdown.ts\n ❌ mesh immediate delivery busy\n ❌ abort listener leak fix\n ✅ bypass jiti under bun\n packages/coding-age"
+      },
+      {
+        "id": "S7:C131",
+        "resolvedId": "S7:C131",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "new gpt 5.6 has been release, can you check if...",
+        "ts": 1783718369814,
+        "text": "All confirmed — nothing fork was lost. Those were upstream v0.80.3→v0.80.6 evolutions the rebase correctly adopted: `xhigh:\"max\"`→`max:\"max\"` rename, and the kimi CN mirror Set refactored to inline checks (kimi k2.7 still present in the generated catalog). My earlier alarm was a misread of old-main's stale v0.80.3 naming as fork customization.\n\nNow let me sanity-check the generated drift and run the real gate (`npm run check`) plus the rebased tests."
+      },
+      {
+        "id": "S20:C504",
+        "resolvedId": "S20:C504",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "pi-agent",
+        "title": "Update pi to upstream 0.69",
+        "ts": 1777035560860,
+        "text": "👑🐉 Ran it.\n\nSetup:\n- model: `openai-codex/gpt-5.5`\n- minimal system prompt: `Reply exactly OK.`\n- no tools, no extensions, no context files, no session\n- giant prompt file of repeated `cat`\n- live Codex auth\n\n### Current build: metadata says 400K\nObserved actual behavior:\n\n- `250000` words → passed \n - input tokens: `250063`\n- `260000` words → passed \n - input tokens: `260063`\n- `270000` words → passed \n - input tokens: `270063`\n- `271000` words → passed \n - input tokens: `271063`\n- `271500` words → passed \n - in"
+      },
+      {
+        "id": "S8:C466",
+        "verified": false,
+        "sessionExists": true
+      },
+      {
+        "id": "S9:C16",
+        "resolvedId": "S9:C16",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maiboard",
+        "title": "Maiboarding showing 0 tickets",
+        "ts": 1780354897421,
+        "text": "[tool_out] stdout head: [\n {\n \"kind\": \"artifact\",\n \"status\": \"closed\",\n \"type\": \"artifact\",\n \"priority\": 0,\n \"title\": \"The Whole Organ\",\n \"tags\": [\n ],\n \"targets\": [\n ],\n \"author\": \"Jackie Mars Hale\",\n \"branch\": \"main\",\n \"createdAt\": \"2026-06-01T00:59:57Z\",\n \"updatedAt\": \"2026-06-01T14:02:24Z\"\n },\n {\n \"id\": \"gwcc-yvbdp3lc\",\n \"kind\": \"review\",\n \"status\": \"closed\",\n \"priority\": 0,\n \"tags\": [\n \"review\"\n ],\n \"author\": \"Jeremy Star Kuiper\",\n \"createdAt\": \"2026-05-22T01:41:43Z\",\n \"updatedAt\": \"2026-05-22T02:26:05Z\"\n },\n "
+      },
+      {
+        "id": "S9:C24",
+        "resolvedId": "S9:C24",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maiboard",
+        "title": "Maiboarding showing 0 tickets",
+        "ts": 1780354936544,
+        "text": "[tool_out] import { execFile } from \"node:child_process\";\nimport { existsSync } from \"node:fs\";\nimport { homedir } from \"node:os\";\nimport { join } from \"node:path\";\n\nexport interface MaiResult {\n stdout: string;\n stderr: string;\n exitCode: number;\n}\n\nfunction findMaiBinary(): string {\n const candidates = [\n join(homedir(), \".bun\", \"bin\", \"mai\"),\n join(homedir(), \".local\", \"bin\", \"mai\"),\n join(homedir(), \"go\", \"bin\", \"mai\"),\n ];\n for (const candidate of candidates) if (existsSync(candidate)) return candidate;\n retur"
+      },
+      {
+        "id": "S9:C30",
+        "resolvedId": "S9:C30",
+        "verified": true,
+        "sessionExists": true,
+        "repo": "maiboard",
+        "title": "Maiboarding showing 0 tickets",
+        "ts": 1780355181194,
+        "text": "[tool_out] wrote mai.ts\ndiff --git a/packages/vscode/src/mai/mai.ts b/packages/vscode/src/mai/mai.ts\nindex f0dba19..2220987 100644\n--- a/packages/vscode/src/mai/mai.ts\n+++ b/packages/vscode/src/mai/mai.ts\n@@ -1,4 +1,4 @@\n-import { execFile } from \"node:child_process\";\n+import { spawn } from \"node:child_process\";\n import { existsSync } from \"node:fs\";\n import { homedir } from \"node:os\";\n import { join } from \"node:path\";\n@@ -19,22 +19,42 @@ function findMaiBinary(): string {\n return \"mai\";\n }\n \n+/**\n+ * Run `mai` ag"
+      }
+    ]
+  }
+}
